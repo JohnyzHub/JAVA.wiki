@@ -30,7 +30,7 @@ Below are the steps to apply bitwise not (~) to the signed positive number 5,
 <br>It becomes 10000000 00000000 00000000 00000110 = 6.
 <br>Hence the negate of signed positive number 5 is -6.
 
-### un-signed integer
+### Un-signed integer
 
 By default unsigned integer is 32 bit and it ranges between 0 to 2^(n-1)
 <br>The number 5 representation is 00000000 00000000 00000000 00000101
