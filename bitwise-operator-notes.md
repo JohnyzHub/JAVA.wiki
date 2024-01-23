@@ -16,4 +16,26 @@ int 10 = 1   0   1   0
 <br> right shift by 2 becomes 0 0 0 0 0 0 1 0 = 2
 <br> The same thing can be obtained by 10/(2^2) = 10/4 = 2 (takes definite positive number from 2.5 ie 2)
 
+### Signed integer
 
+By default signed integer is 32 bit and it ranges between -2^(n-1) to (2^(n-1) - 1)
+<br>positive number 5 representation is 00000000 00000000 00000000 00000101
+<br>The left most bit represents the sign of the integer. In the above example the left most bit is 0.
+<br>0 represents positive and 1 represents negative.
+
+Below are the steps to apply bitwise not (~) to the signed positive number 5, 
+<br>Step1: 5: 00000000 00000000 00000000 00000101
+<br>Step2: Alter the bits. 11111111 11111111 11111111 11111010
+<br>Step3: Identify the first occurrence of 1 from right side and flip the bits from the next position onwards till the last but one bit.
+<br>It becomes 10000000 00000000 00000000 00000110 = 6.
+<br>Hence the negate of signed positive number 5 is -6.
+
+### un-signed integer
+
+By default unsigned integer is 32 bit and it ranges between 0 to 2^(n-1)
+<br>The number 5 representation is 00000000 00000000 00000000 00000101
+
+Below are the steps to apply bitwise not (~) to the unsigned number 5, 
+<br>Step1: 5: 00000000 00000000 00000000 00000101
+<br>Step2: Alter the bits. 11111111 11111111 11111111 11111010 = 4294967290
+<br>Hence the negate of un-signed number 5 is a large number 4294967290.
