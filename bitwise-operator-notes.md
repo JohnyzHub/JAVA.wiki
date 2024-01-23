@@ -39,3 +39,19 @@ Below are the steps to apply bitwise not (~) to the unsigned number 5,
 <br>Step1: 5: 00000000 00000000 00000000 00000101
 <br>Step2: Alter the bits. 11111111 11111111 11111111 11111010 = 4294967290
 <br>Hence the negate of un-signed number 5 is a large number 4294967290.
+
+### check if ith bit is set
+
+A bit is said to be set if it is 1.
+<br>Eg: Check if third bit is set or not in number 13
+<br> n = 13: 1 1 0 1 , the position we have check is 3 from right side.
+<br>To verify this we should use the bit mask: 1 << (i-1). 
+<br>For this example the mask becomes 1 << 2: 0 1 0 0
+<br>Apply the bit-wise & operation to the given number and the mask.
+
+       1 1 0 1
+     & 0 1 0 0
+     _______________
+       0 1 0 0
+
+As the resulted third bit is 1, the answer is yes. The third bit in number 13 is a set bit.
