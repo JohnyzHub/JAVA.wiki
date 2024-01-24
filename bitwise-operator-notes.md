@@ -120,3 +120,48 @@ This clears the last set bit of a given position. 1 1 0 1 became 1 1 0 0
 1+(log 2 ^(2^0)) = 1+(0 log 2^2) = 1+0 =1
 <br>This indicates that the last set bit of a given position in 1 1 0 1 is at position 1 from right side.
 
+### Find a given number is even or odd
+
+We know that a number is even number if it is divisible by 2.
+Eg: 8 is even number and we can verify this by any of the below procedures
+<br> 8%2 = 0, (8/2)*2 = 8
+
+There is another way to identify the same, using right shift by 1 and left shift by 1. 
+<br>See the below steps for number 8 = 1 0 0 0 
+<br>Step1: Right shift by 1. That means 8>>1 ==> 0 1 0 0 = 4
+<br>Step2: Left shift by 1. 4<<1 ==> 1 0 0 0 ==> 8
+<br>The final result is 8. The final result will be the same number in case of even number. 
+
+The final result will be a different number for odd numbers. Lets apply this logic to number 9 = 1 0 0 1
+<br>Step1: Right shift by 1. That means 9>>1 ==> 0 1 0 0 = 4
+<br>Step2: Left shift by 1. It becomes 4<<1 ==> 1 0 0 0 ==> 8
+<br>The final result is 8, this is not equals to 9. 
+<br>Hence, we can easily verify whether a number is even number using shift operators.
+
+### Find a given number is power of 2
+
+The numbers 2, 4, 8, 16 etc can be represented in power of 2, in the order 2^1, 2^2, 2^3, 2^4 etc.
+<br>The numbers 3, 5, 6, 7, 9, 10, 11, 12 etc can not be represented in the power of 2.
+<br>One way of verifying this is dividing the number by 2 repeatedly as shown in the below code
+
+        int i = 8;  
+        while((i%2) == 0) {
+          i = (i/2);
+        }
+        return (i==1);// at the end i becomes 1 if it is power of 2.
+
+The same test can be done using the bit-wise operation in much simpler way.
+<br>First thing to notice is that the bits in the number that is power of 2, contains just single '1' bit.
+<br>2 is 0 0 1 0, 4 is 0 1 0 0, 8 is 1 0 0 0 etc.
+<br>Hence, we can test this logic using the below simple code.
+
+       int i = 8;
+       return ((i & (i-1)) == 0); 
+       // The final result equals to zero for the number that is power of 2.
+
+Let's verify this with another example, number 7 ==> 0 1 1 1
+<br>Step1: (7-1) = 6 ==> 0 1 1 0
+<br>Step2: 7 & 6 ==> 0 1 1 1
+<br>$~~~~~~~~~~~~~~~~~~~~~~~~~~~$ & 0 1 1 0
+<br>$~~~~~~~~~~~~~~~~~~~~~~~~$ ______________
+<br>$~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~$ 0 1 1 0 ==> 6 //The final result is not zero.
