@@ -138,7 +138,7 @@ The final result will be a different number for odd numbers. Lets apply this log
 <br>The final result is 8, this is not equals to 9. 
 <br>Hence, we can easily verify whether a number is even number using shift operators.
 
-### Find a given number is power of 2
+### Find a given number is power of 2, LC#231
 
 The numbers 2, 4, 8, 16 etc can be represented in power of 2, in the order 2^1, 2^2, 2^3, 2^4 etc.
 <br>The numbers 3, 5, 6, 7, 9, 10, 11, 12 etc can not be represented in the power of 2.
