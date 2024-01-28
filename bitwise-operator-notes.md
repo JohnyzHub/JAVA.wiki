@@ -198,3 +198,11 @@ Using this technique, we can also find the sub range of numbers.
 <br>Hence, we can find the XOR for range (1 to 3) = (3%4 = 3) = 0.
 <br>XOR for the range (1 to 8) = (8%4 = 0) = 8
 <br>So, (1^2^3) ^ (1^2^3^4^5^6^7^8) = (0^8) = 8.
+
+### XOR of XOR of sub set of arrays
+
+Let's understand this problem with an example array [1,2,3]. The possible sub arrays are [], [1], [2], [3], [1,2], [1,3], [2,3], [1,2,3].
+<br>The XOR of each of these sub sets are in the order, 0, 1, 2, 3, 3, 2, 1, 0.
+<br>The XOR of each of these results: 0^1^2^3^3^2^1^0 = 0.
+<br>The important thing to notice is that if the array contains more than one element, the XOR of XOR of sub arrays results to zero always.
+<br>If the array contains a single element, the XOR of XOR of the sub array is that single element only. Eg: XOR of XOR of [1] is 1 ,[2] is 2 etc.
