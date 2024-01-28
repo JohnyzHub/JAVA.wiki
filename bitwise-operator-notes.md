@@ -165,3 +165,36 @@ Let's verify this with another example, number 7 ==> 0 1 1 1
 <br>$~~~~~~~~~~~~~~~~~~~~~~~~~~~$ & 0 1 1 0
 <br>$~~~~~~~~~~~~~~~~~~~~~~~~$ ______________
 <br>$~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~$ 0 1 1 0 ==> 6 //The final result is not zero.
+
+### XOR of a given range
+
+In this exercise, we would like to find the XOR of given range of numbers.
+<br>Eg: XOR of 5 is 5^4^3^2^1
+<br>Similarly XOR of 8 is 8^7^6^5^4^3^2^1
+<br>So, in order solve this problem, if we go by brute force approach, we have to find the XOR of numbers one by one until the given range. 
+<br>This will result in O(n) complexity. As the n denotes the range of numbers.
+<br>The optimal solution is to find the pattern of results for each range.
+<br>Eg: XOR of 2 is 2^1 = 0 0 1 0 ^ 0 0 0 1 => 0 0 1 1 = 3
+<br> XOR of 3 is 3^2^1 = 0 0 1 1 ^ (2^1) = 0 0 1 1 ^ 0 0 1 1 = 0 0 0 0 //XOR between two same numbers results zero.
+<br> XOR of 4 is 4^3^2^1 = 0 1 0 0 ^ 0 0 0 0 = 0 1 0 0 = 4
+<br>If we keep doing this XOR for a several numbers, we can conclude the below formula, 
+XOR of a range of numbers n is:
+
+              (n%4 == 0) = n
+              (n%4 == 1) = 1
+              (n%4 == 2) = n+1
+              (n%4 == 3) = 0
+
+Using this formula, the XOR of numbers range till 8 is (8%4 == 0) = 8. 
+<br> range till 6 is, (6%4=2)=6+1=7.
+<br> range till 11 is, (11%4=3)=0. 
+<br> range till 9 is, (9%4=1)=1. 
+<br>This solution results in O(1);
+
+Using this technique, we can also find the sub range of numbers.
+<br>Eg: The XOR of numbers ranging from 4 till 8. Ie. 4^5^6^7^8.
+<br>To solve this problem, We should find the XOR between numbers ranging between 1 to 3 and (1 to 8).
+<br> (1^2^3) ^ (1^2^3^4^5^6^7^8) = (4^5^6^7^8) // The XOR between same numbers 1, 2 and 3 results zero.
+<br>Hence, we can find the XOR for range (1 to 3) = (3%4 = 3) = 0.
+<br>XOR for the range (1 to 8) = (8%4 = 0) = 8
+<br>So, (1^2^3) ^ (1^2^3^4^5^6^7^8) = (0^8) = 8.
