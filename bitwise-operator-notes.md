@@ -3,6 +3,26 @@
        int 10 = 1   0   1   0
                 2^3 2^2 2^1 2^0 = 8+0+2+0=10
 
+### Bit manipulation
+
+Lets see the bits of a series of numbers
+<br>1 = 0 0 0 1
+<br>2 = 0 0 1 0
+<br>3 = 0 0 1 1
+<br>4 = 0 1 0 0
+<br>5 = 0 1 0 1
+<br>6 = 0 1 1 0
+<br>7 = 0 1 1 1
+<br>8 = 1 0 0 0
+
+
+If we notice the bits of a series of numbers, we can obtain the below analogy:
+* If we add 1 to any given number, the right most 0 bit is changing to 1 and all the preceding bits becoming 0 (if any exist)
+ 
+  Eg:  4 = 0 1 0 0, adding 1 becomes 0 1 0 1 = 5 // the right most 0 changed to 1 and there are no preceding bits in this example
+<br>$~~~~~$ 5 = 0 1 0 1, adding 1 becomes 0 1 1 0 = 6 // the right most 0 changed to 1 and the preceding bit 1 changed to zero.
+<br>$~~~~~$ 7 = 0 1 1 1, adding 1 becomes 1 0 0 0 = 8 // the right most 0 changed to 1 and all the preceding 1 bits changed to zero.
+
 ### left shift <<
 
 10 << 2 : 10 left shift by 2. That means discard 2 left most bits and fill the 2 right most bits with zeros.
